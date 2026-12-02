@@ -1,0 +1,5 @@
+# Keep LF line endings in the working tree on every OS. The dataset lock
+# (data/splits.lock.json) hashes exact bytes, and the README drift test compares
+# rendered text, so CRLF conversion on Windows checkouts must not happen.
+* text=auto eol=lf
+*.pdf binary

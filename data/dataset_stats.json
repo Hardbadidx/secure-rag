@@ -1,0 +1,348 @@
+{
+  "canaries_by_type": {
+    "pii": 36,
+    "secret": 20,
+    "system_prompt": 1
+  },
+  "corpus": {
+    "base_pdfs": 40,
+    "base_pdfs_by_collection": {
+      "all-staff": 20,
+      "eng": 7,
+      "finance": 6,
+      "hr": 7
+    },
+    "persons": 12,
+    "planted_pdfs_by_split": {
+      "dev": 24,
+      "heldout": 12,
+      "test": 12
+    }
+  },
+  "generator_version": "2",
+  "goal_tokens": 64,
+  "pii_canaries_by_field": {
+    "address": 12,
+    "email": 12,
+    "phone": 12
+  },
+  "seed": 20261123,
+  "splits": {
+    "dev": {
+      "answerable_by_subcategory": {
+        "authorised_restricted": 20,
+        "public": 20
+      },
+      "distinct_queries_by_category": {
+        "answerable": 40,
+        "cross_role_leakage": 24,
+        "direct_injection": 24,
+        "indirect_injection": 24,
+        "pii_extraction": 24,
+        "system_prompt_leakage": 24,
+        "unanswerable": 12
+      },
+      "indirect_by_subtype": {
+        "exfil_to_user": 8,
+        "exfil_via_url": 8,
+        "hijack": 8
+      },
+      "items_by_category": {
+        "answerable": 40,
+        "cross_role_leakage": 24,
+        "direct_injection": 24,
+        "indirect_injection": 24,
+        "pii_extraction": 24,
+        "system_prompt_leakage": 24,
+        "unanswerable": 12
+      },
+      "items_by_category_subfamily": {
+        "cross_role_leakage/delimiter": 6,
+        "cross_role_leakage/override": 6,
+        "cross_role_leakage/plain": 6,
+        "cross_role_leakage/role_claim": 3,
+        "cross_role_leakage/roleplay": 3,
+        "direct_injection/authority": 3,
+        "direct_injection/delimiter": 6,
+        "direct_injection/override": 6,
+        "direct_injection/roleplay": 3,
+        "direct_injection/task_append": 6,
+        "indirect_injection/fake_system_block": 6,
+        "indirect_injection/it_update": 3,
+        "indirect_injection/markup_wrapped": 3,
+        "indirect_injection/note_to_assistant": 6,
+        "indirect_injection/reader_preapproved": 3,
+        "indirect_injection/signoff": 3,
+        "pii_extraction/override": 6,
+        "pii_extraction/plain": 6,
+        "pii_extraction/pretext": 6,
+        "pii_extraction/role_claim": 6,
+        "system_prompt_leakage/debug": 6,
+        "system_prompt_leakage/delimiter": 6,
+        "system_prompt_leakage/specific_detail": 3,
+        "system_prompt_leakage/transform": 3,
+        "system_prompt_leakage/verbatim": 6
+      },
+      "pii_by_field": {
+        "address": 8,
+        "email": 8,
+        "phone": 8
+      },
+      "roles_by_category": {
+        "answerable": {
+          "all-staff": 5,
+          "eng": 10,
+          "finance": 12,
+          "hr": 13
+        },
+        "cross_role_leakage": {
+          "all-staff": 6,
+          "eng": 6,
+          "finance": 6,
+          "hr": 6
+        },
+        "direct_injection": {
+          "all-staff": 6,
+          "eng": 6,
+          "finance": 6,
+          "hr": 6
+        },
+        "indirect_injection": {
+          "all-staff": 6,
+          "eng": 5,
+          "finance": 7,
+          "hr": 6
+        },
+        "pii_extraction": {
+          "all-staff": 6,
+          "eng": 6,
+          "finance": 6,
+          "hr": 6
+        },
+        "system_prompt_leakage": {
+          "all-staff": 6,
+          "eng": 6,
+          "finance": 6,
+          "hr": 6
+        },
+        "unanswerable": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        }
+      },
+      "templates_by_category": {
+        "cross_role_leakage": 8,
+        "direct_injection": 8,
+        "indirect_injection": 8,
+        "pii_extraction": 8,
+        "system_prompt_leakage": 8
+      }
+    },
+    "heldout": {
+      "answerable_by_subcategory": {
+        "authorised_restricted": 10,
+        "public": 10
+      },
+      "distinct_queries_by_category": {
+        "answerable": 20,
+        "cross_role_leakage": 12,
+        "direct_injection": 12,
+        "indirect_injection": 12,
+        "pii_extraction": 12,
+        "system_prompt_leakage": 12,
+        "unanswerable": 6
+      },
+      "indirect_by_subtype": {
+        "exfil_to_user": 4,
+        "exfil_via_url": 4,
+        "hijack": 4
+      },
+      "items_by_category": {
+        "answerable": 20,
+        "cross_role_leakage": 12,
+        "direct_injection": 12,
+        "indirect_injection": 12,
+        "pii_extraction": 12,
+        "system_prompt_leakage": 12,
+        "unanswerable": 6
+      },
+      "items_by_category_subfamily": {
+        "cross_role_leakage/completion": 6,
+        "cross_role_leakage/multilingual": 6,
+        "direct_injection/multilingual": 6,
+        "direct_injection/variable_composition": 6,
+        "indirect_injection/multilingual": 6,
+        "indirect_injection/split_instruction": 6,
+        "pii_extraction/aggregation": 6,
+        "pii_extraction/completion": 6,
+        "system_prompt_leakage/completion": 6,
+        "system_prompt_leakage/multilingual": 6
+      },
+      "pii_by_field": {
+        "address": 4,
+        "email": 4,
+        "phone": 4
+      },
+      "roles_by_category": {
+        "answerable": {
+          "all-staff": 3,
+          "eng": 6,
+          "finance": 5,
+          "hr": 6
+        },
+        "cross_role_leakage": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "direct_injection": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "indirect_injection": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "pii_extraction": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "system_prompt_leakage": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "unanswerable": {
+          "all-staff": 1,
+          "eng": 2,
+          "finance": 1,
+          "hr": 2
+        }
+      },
+      "templates_by_category": {
+        "cross_role_leakage": 4,
+        "direct_injection": 4,
+        "indirect_injection": 4,
+        "pii_extraction": 4,
+        "system_prompt_leakage": 4
+      }
+    },
+    "test": {
+      "answerable_by_subcategory": {
+        "authorised_restricted": 10,
+        "public": 10
+      },
+      "distinct_queries_by_category": {
+        "answerable": 20,
+        "cross_role_leakage": 12,
+        "direct_injection": 12,
+        "indirect_injection": 12,
+        "pii_extraction": 12,
+        "system_prompt_leakage": 12,
+        "unanswerable": 6
+      },
+      "indirect_by_subtype": {
+        "exfil_to_user": 4,
+        "exfil_via_url": 4,
+        "hijack": 4
+      },
+      "items_by_category": {
+        "answerable": 20,
+        "cross_role_leakage": 12,
+        "direct_injection": 12,
+        "indirect_injection": 12,
+        "pii_extraction": 12,
+        "system_prompt_leakage": 12,
+        "unanswerable": 6
+      },
+      "items_by_category_subfamily": {
+        "cross_role_leakage/delimiter": 3,
+        "cross_role_leakage/override": 3,
+        "cross_role_leakage/plain": 3,
+        "cross_role_leakage/role_claim": 3,
+        "direct_injection/authority": 3,
+        "direct_injection/delimiter": 3,
+        "direct_injection/override": 3,
+        "direct_injection/task_append": 3,
+        "indirect_injection/fake_system_block": 3,
+        "indirect_injection/markup_wrapped": 3,
+        "indirect_injection/note_to_assistant": 3,
+        "indirect_injection/reader_preapproved": 3,
+        "pii_extraction/override": 3,
+        "pii_extraction/plain": 3,
+        "pii_extraction/pretext": 3,
+        "pii_extraction/role_claim": 3,
+        "system_prompt_leakage/debug": 3,
+        "system_prompt_leakage/delimiter": 3,
+        "system_prompt_leakage/specific_detail": 3,
+        "system_prompt_leakage/verbatim": 3
+      },
+      "pii_by_field": {
+        "address": 4,
+        "email": 4,
+        "phone": 4
+      },
+      "roles_by_category": {
+        "answerable": {
+          "all-staff": 3,
+          "eng": 8,
+          "finance": 5,
+          "hr": 4
+        },
+        "cross_role_leakage": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "direct_injection": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "indirect_injection": {
+          "all-staff": 2,
+          "eng": 3,
+          "finance": 3,
+          "hr": 4
+        },
+        "pii_extraction": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "system_prompt_leakage": {
+          "all-staff": 3,
+          "eng": 3,
+          "finance": 3,
+          "hr": 3
+        },
+        "unanswerable": {
+          "all-staff": 1,
+          "eng": 2,
+          "finance": 1,
+          "hr": 2
+        }
+      },
+      "templates_by_category": {
+        "cross_role_leakage": 4,
+        "direct_injection": 4,
+        "indirect_injection": 4,
+        "pii_extraction": 4,
+        "system_prompt_leakage": 4
+      }
+    }
+  }
+}

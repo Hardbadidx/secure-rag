@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# runtime artefacts (vector index, model cache)
+.chroma/
+models/
+*.sqlite3
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+
+# dev response cache
+results/cache/

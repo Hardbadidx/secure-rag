@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-rag"
+version = "0.1.0"
+description = "Role-based RAG over a synthetic company handbook with measured prompt-injection and data-leak resistance."
+requires-python = ">=3.11"
+# Exact pins. Transitive pins: requirements-lock.txt (core + dev, used by CI) and
+# requirements-embed.txt (the real embedder; torch is installed from the CPU index).
+dependencies = [
+    "pypdf==7.1.1",
+    "reportlab==5.1.0",
+    "chromadb==1.5.9",
+    "google-genai==3.6.1",
+    "tzdata==2026.6",  # zoneinfo data for the quota day on Windows
+]
+
+[project.optional-dependencies]
+embed = [
+    "sentence-transformers==6.3.0",
+]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "pyyaml==6.0.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["secure_rag", "datagen"]
+known-local-folder = ["conftest"]
