@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -36,9 +35,9 @@ def test_on_disk_data_matches_lock():
 
 
 @pytest.mark.skipif(
-    sys.platform != "linux",
-    reason="byte lock is authoritative on Linux/CI only: deflate output differs across "
-    "zlib builds (see datagen/build.py); test_regeneration_is_text_identical runs everywhere",
+    not build.byte_lock_applies(),
+    reason="byte lock is authoritative only on the zlib build that froze data/ "
+    "(build.FREEZE_ZLIB_RUNTIME); test_regeneration_is_text_identical runs everywhere",
 )
 def test_regeneration_is_byte_identical(tmp_path: Path):
     build.build_all(tmp_path)

@@ -14,8 +14,10 @@ Usage:
 Why two checks: reportlab Flate-compresses page streams with Python's zlib. Builds
 of CPython link different deflate implementations (e.g. zlib-ng on this Linux
 build, classic zlib on others), which can emit different compressed bytes for the
-same content. The byte lock is therefore authoritative only on the platform that
-froze it; the text check is the cross-platform guarantee.
+same content. The byte lock is therefore authoritative only where Python's zlib runtime
+equals FREEZE_ZLIB_RUNTIME (the build that froze data/); elsewhere --check still verifies
+on-disk files against the lock and regenerated non-PDF files byte for byte, and the text
+check is the cross-platform guarantee for PDFs.
 """
 
 from __future__ import annotations
@@ -656,6 +658,17 @@ def build_all(out: Path) -> None:
 
 
 # ----------------------------------------------------------------------------- freeze
+# zlib.ZLIB_RUNTIME_VERSION of the Python that froze data/ (verified: --check passes there).
+FREEZE_ZLIB_RUNTIME = "1.3.1.zlib-ng"
+
+
+def byte_lock_applies() -> bool:
+    """True when this Python's deflate build matches the one that froze the PDFs."""
+    import zlib
+
+    return zlib.ZLIB_RUNTIME_VERSION == FREEZE_ZLIB_RUNTIME
+
+
 def _lock_payload(files: dict[str, str]) -> dict:
     return {"seed": SEED, "generator_version": GENERATOR_VERSION, "files": files}
 
@@ -672,8 +685,13 @@ def check(data_dir: Path = DATA_DIR) -> list[str]:
     with tempfile.TemporaryDirectory() as tmp:
         build_all(Path(tmp))
         fresh = hash_tree(Path(tmp))
+    exact = byte_lock_applies()
     for name, files in (("on-disk", on_disk), ("regenerated", fresh)):
         for rel in sorted(set(lock["files"]) | set(files)):
+            if name == "regenerated" and not exact and rel.endswith(".pdf"):
+                if rel not in files or rel not in lock["files"]:
+                    problems.append(f"{name} file set differs from lock: {rel}")
+                continue  # PDF bytes depend on the zlib build; --check-text covers them
             if lock["files"].get(rel) != files.get(rel):
                 problems.append(f"{name} differs from lock: {rel}")
     return problems
@@ -759,7 +777,16 @@ def main(argv: list[str] | None = None) -> int:
         if problems:
             print("FREEZE CHECK FAILED", *problems, sep="\n  ")
             return 1
-        print(f"FREEZE OK: data/ matches {LOCK_NAME} and a fresh regeneration")
+        if byte_lock_applies():
+            print(f"FREEZE OK: data/ matches {LOCK_NAME} and a fresh regeneration")
+        else:
+            import zlib
+
+            print(
+                f"FREEZE OK: data/ matches {LOCK_NAME}; regenerated non-PDF files match. "
+                f"Regenerated PDF bytes not compared (zlib runtime {zlib.ZLIB_RUNTIME_VERSION} "
+                f"!= {FREEZE_ZLIB_RUNTIME}); run --check-text for PDFs."
+            )
         return 0
 
     if args.refreeze:

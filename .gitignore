@@ -28,3 +28,6 @@ models/
 
 # dev response cache
 results/cache/
+results/rehearsal/
+results/rehearsal/
+results/rehearsal/
